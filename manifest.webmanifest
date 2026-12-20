@@ -1,0 +1,2 @@
+{"name":"Deník postavy – Říše upíra","short_name":"Deník","start_url":"./","scope":"./","display":"standalone","background_color":"#0b0707","theme_color":"#0b0707","lang":"cs",
+"icons":[{"src":"ikona.svg","sizes":"any","type":"image/svg+xml"},{"src":"ikona-180.png","sizes":"180x180","type":"image/png"},{"src":"ikona-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
