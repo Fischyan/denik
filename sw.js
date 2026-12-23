@@ -1,13 +1,18 @@
-// Deník postavy – offline režim. Stránka se bere z mezipaměti, deník se zkusí stáhnout čerstvý.
-const C="denik-v2";
-const SHELL=["./","index.html","manifest.webmanifest","ikona.svg","ikona-180.png","ikona-512.png"];
+// Deník postavy, režim bez internetu. Nejdřív síť, aby byly novinky hned. Když neodpoví do 4 vteřin, uložená kopie.
+const C="denik-v3";
+const SHELL=["./","index.html","manifest.webmanifest","ikona.svg","ikona-180.png","ikona-512.png","fonty/rc.woff2","fonty/rc-ext.woff2","fonty/al-400.woff2","fonty/al-400-ext.woff2","fonty/al-700.woff2","fonty/al-700-ext.woff2"];
 const EXTRA=["img/mirak.webp","img/saya.webp","img/zenis.webp"];
-self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL).then(()=>Promise.all(EXTRA.map(u=>c.add(u).catch(()=>{}))))).then(()=>self.skipWaiting()))});
-self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
-self.addEventListener("fetch",e=>{
-  const u=new URL(e.request.url);
-  if(e.request.method!=="GET"||u.origin!==location.origin) return;
-  // vždy nejdřív síť (ať jsou novinky hned), bez sítě mezipaměť
-  e.respondWith(fetch(e.request).then(r=>{if(r.ok){const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp))}return r})
-    .catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||caches.match("index.html"))));
-});
+self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL).then(()=>Promise.all(EXTRA.map(u=>c.add(u).catch(()=>{}))))).then(()=>self.skipWaiting())));
+self.addEventListener("activate",e=>e.waitUntil((async()=>{
+  // staré balíčky deníků převezmeme, teprve potom staré mezipaměti smažeme
+  const c=await caches.open(C);
+  for(const k of await caches.keys()){if(k===C||!k.startsWith("denik-"))continue;const o=await caches.open(k);
+    for(const r of await o.keys())if(/\/d\/[^/]+\.json/.test(r.url)&&!(await c.match(r,{ignoreSearch:true})))await c.put(r,await o.match(r));
+    await caches.delete(k)}
+  await self.clients.claim()})()));
+const ulozene=async r=>{const m=await caches.match(r,{ignoreSearch:true})||(r.mode==="navigate"?await caches.match("index.html"):null);if(!m)return null;const h=new Headers(m.headers);h.set("x-denik","ulozeno");return new Response(m.body,{status:m.status,headers:h})};
+self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET"||u.origin!==location.origin)return;
+  const sit=fetch(e.request).then(r=>{if(r.ok){const k=r.clone();e.waitUntil(caches.open(C).then(c=>c.put(e.request,k)))}return r});
+  e.respondWith((async()=>{
+    try{const r=await Promise.race([sit,new Promise(o=>setTimeout(o,4000,null))]);if(r&&r.status<500)return r}catch{}
+    return await ulozene(e.request)||sit.catch(()=>Response.error())})())});

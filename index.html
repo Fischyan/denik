@@ -1,345 +1,250 @@
 <!DOCTYPE html>
-<html lang="cs" data-theme="dark">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
-<meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#0b0707">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Deník">
+<html lang="cs" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0c0e11">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Deník">
 <title>Deník postavy – Říše upíra</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="ikona.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="ikona-180.png">
+<link rel="manifest" href="manifest.webmanifest" id="mf">
+<!-- iPhone a iPad: bez manifestu si ikona na ploše vezme celou adresu i s klíčem. S manifestem by otevřela adresu bez klíče a deník by se ptal na odkaz. -->
+<script>if(/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)document.getElementById("mf").remove()</script>
+<link rel="icon" href="ikona.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="ikona-180.png">
 <style>
-:root{--bg:#f3ece0;--ink:#1d1512;--soft:#6b5a4e;--blood:#8e1420;--band:#e6dac7;--card:#fbf6ee;--line:#d6c6ae;--gold:#8a6a2a;--ok:#2f6b3a;--nav:#fbf6ee;
---serif:"Cormorant Garamond",Garamond,"Palatino Linotype",Palatino,Georgia,serif;--text:"Source Serif 4",Charter,"Iowan Old Style",Georgia,serif;--ui:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-:root[data-theme=dark]{--bg:#120d0c;--ink:#eadfce;--soft:#a8978a;--blood:#d03a46;--band:#1f1716;--card:#191211;--line:#34272a;--gold:#d2a54f;--ok:#7fbf7f;--nav:#0d0909}
-*{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--text);overflow-x:clip}
-h1,h2,h3,h4{font-family:var(--serif);line-height:1.15;margin:1.2em 0 .4em;font-weight:700}
-h2{font-size:30px}h3{font-size:23px}h4{font-size:19px}
-a{color:var(--blood)}
-button{font:inherit;color:inherit}
+@font-face{font-family:"RC";font-weight:100 900;font-display:swap;src:url(fonty/rc.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212}
+@font-face{font-family:"RC";font-weight:100 900;font-display:swap;src:url(fonty/rc-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+2020,U+20A0-20AB}
+@font-face{font-family:"Al";font-weight:400;font-display:swap;src:url(fonty/al-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212}
+@font-face{font-family:"Al";font-weight:400;font-display:swap;src:url(fonty/al-400-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+2020,U+20A0-20AB}
+@font-face{font-family:"Al";font-weight:700;font-display:swap;src:url(fonty/al-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212}
+@font-face{font-family:"Al";font-weight:700;font-display:swap;src:url(fonty/al-700-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+2020,U+20A0-20AB}
+:root{color-scheme:dark;--bg:#14171b;--pan:#1e2329;--pan2:#282e36;--line:#3a424c;--ink:#f1eee8;--soft:#a9b0b8;--red:#c8313a;--redt:#ff8b8b;--gold:#dcb468;--ok:#8fc79a;--sheet:#1e2329;--rc:"RC","Roboto Condensed","Arial Narrow",sans-serif;--al:"Al",Alegreya,Georgia,serif}
+:root[data-theme=light]{color-scheme:light;--bg:#e9e6df;--pan:#fff;--pan2:#f1eee8;--line:#cfc9bd;--ink:#1c1f23;--soft:#5d646c;--red:#b3202a;--redt:#a11722;--gold:#7d5a13;--ok:#25683a;--sheet:#fff}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--al);overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;text-align:left;padding:0}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.muted{color:var(--soft)}
-.small{font-size:14px}
-header.top{background:#0b0707;color:#efe3cf;padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;position:sticky;top:0;z-index:20;border-bottom:1px solid #2a1c1c}
-header.top .in{max-width:880px;margin:auto;display:flex;gap:12px;align-items:center}
-.sigil{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 24px var(--serif);color:#fff;border:2px solid #c8323e;background:radial-gradient(circle at 35% 30%,#5a1c2a,#0b0707);overflow:hidden}
-.sigil img{width:100%;height:100%;object-fit:cover}
-header.top h1{margin:0;font-size:24px}
-header.top p{margin:0;color:#b9aa95;font:13px var(--ui)}
-.iconbtn{margin-left:auto;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#efe3cf;border-radius:50%;width:42px;height:42px;cursor:pointer;font-size:17px;flex:none}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--nav);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs button{flex:1;max-width:130px;background:none;border:0;padding:8px 2px 7px;min-height:58px;cursor:pointer;color:var(--soft);font:600 12px var(--ui);display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
-nav.tabs button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-nav.tabs button[aria-selected=true]{color:var(--blood)}
-nav.tabs .badge{position:absolute;top:5px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--blood);color:#fff;font:700 11px/18px var(--ui)}
-main{max-width:880px;margin:auto;padding:6px 16px calc(96px + env(safe-area-inset-bottom))}
-section[hidden]{display:none}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
-.card>h3:first-child,.card>h4:first-child{margin-top:0}
-.label{font:600 12px var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:0 0 4px}
-.alert{display:block;width:100%;text-align:left;border:0;border-left:4px solid var(--blood);background:var(--band);padding:12px 14px;border-radius:0 10px 10px 0;margin:12px 0;cursor:pointer}
-.alert b{color:var(--blood)}
-.big{font:700 30px var(--serif);color:var(--gold);line-height:1.1}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
-.tile b{display:block;font:700 26px var(--serif);line-height:1.1}
-.tile span{font:600 11px var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
-.hp{height:8px;background:var(--band);border-radius:4px;overflow:hidden;margin-top:6px}
-.hp i{display:block;height:100%;background:linear-gradient(90deg,#8e1420,#d03a46)}
-.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;text-align:center}
-.stats div{background:var(--band);border-radius:8px;padding:6px 2px}
-.stats b{display:block;font:700 21px var(--serif)}
-.stats small{color:var(--soft);font:600 11px var(--ui)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.chip{border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:none;font:14px var(--ui);color:var(--ink);min-height:36px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-.chip.static{cursor:default}
-.chip[aria-pressed=true]{background:var(--blood);border-color:var(--blood);color:#fff}
-.chip i{font-style:normal;opacity:.7;font-size:12px}
-ul.items{list-style:none;padding:0;margin:0}
-ul.items li{display:flex;gap:10px;justify-content:space-between;border-bottom:1px solid var(--line);padding:7px 0;margin:0}
-ul.items li:last-child{border:0}
-ul.items em{color:var(--soft);font:13px var(--ui);text-align:right}
-.coins{font:700 20px var(--serif);color:var(--gold);margin:0 0 6px}
-details.fold{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:12px 0}
-details.fold>summary{cursor:pointer;list-style:none;padding:13px 16px;font:700 21px var(--serif);display:flex;justify-content:space-between;align-items:center;gap:8px}
-details.fold>summary::-webkit-details-marker{display:none}
-details.fold>summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:rotate(45deg);margin-right:4px;transition:.2s}
-details.fold[open]>summary::after{transform:rotate(-135deg)}
-details.fold>summary small{font:13px var(--ui);color:var(--soft);margin-left:auto;text-align:right}
-details.fold>.in{padding:0 16px 14px}
-.tag{display:inline-block;font:600 10.5px var(--ui);letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:4px;background:var(--band);color:var(--soft);vertical-align:middle}
-.tag.me{background:var(--gold);color:#1a1208}
-.tag.done{background:var(--ok);color:#fff}
-.searchbar{position:sticky;top:calc(env(safe-area-inset-top) + 69px);z-index:10;background:var(--bg);padding:10px 0 4px}
-.searchbar input{width:100%;font:17px var(--ui);padding:12px 14px 12px 40px;border-radius:12px;border:1px solid var(--line);background:var(--card) no-repeat 13px 50%/18px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23998877' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");color:var(--ink)}
-.letter{font:700 13px var(--ui);color:var(--blood);margin:18px 0 2px;letter-spacing:.1em}
-.row{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 2px;cursor:pointer}
-.row .ico{flex:none;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--band);font-size:17px}
-.row b{display:block;font:700 18px var(--serif)}
-.row span.k{color:var(--soft);font-size:14px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.row:hover b{color:var(--blood)}
-mark{background:rgba(210,165,79,.45);color:inherit;border-radius:2px}
-a.e{color:inherit;text-decoration:underline dotted var(--blood);text-underline-offset:3px;text-decoration-thickness:1.5px;cursor:pointer}
-a.e:hover{color:var(--blood)}
-#sheet{position:fixed;inset:0;z-index:50;display:none}
-#sheet.on{display:block}
-#sheet .dim{position:absolute;inset:0;background:rgba(0,0,0,.55)}
-#sheet .pane{position:absolute;left:0;right:0;bottom:0;top:calc(env(safe-area-inset-top) + 28px);max-width:760px;margin:auto;background:var(--bg);border-radius:16px 16px 0 0;overflow:auto;padding:0 18px calc(30px + env(safe-area-inset-bottom));animation:up .22s ease-out;overscroll-behavior:contain}
-@keyframes up{from{transform:translateY(40px);opacity:.4}}
-#sheet .bar{position:sticky;top:0;background:var(--bg);display:flex;align-items:center;gap:10px;padding:12px 0 8px;border-bottom:1px solid var(--line);z-index:2}
-#sheet .bar button{background:var(--band);border:1px solid var(--line);border-radius:999px;min-height:40px;padding:0 14px;cursor:pointer;font:600 14px var(--ui)}
-#sheet h2{margin:.5em 0 .2em}
-#sheet .back h4{margin:1.2em 0 .2em}
-.mine{background:var(--band);border-left:4px solid var(--gold);padding:2px 16px 8px;border-radius:0 10px 10px 0;margin:12px 0}
-.mine h4{color:var(--gold)}
-.sess .in h3{color:var(--blood);font-size:21px}
-.msg{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
-.msg.unread{border-color:var(--blood);box-shadow:0 0 0 1px var(--blood)}
-.msg.letter{background:linear-gradient(#efe2c8,#e3d0aa);color:#2a1d12;font-family:var(--serif);font-size:19px}
-.msg.letter a.e{color:#2a1d12}
-textarea{width:100%;min-height:40vh;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px;font:16px/1.55 var(--text);resize:vertical}
-.btn{display:inline-flex;align-items:center;gap:6px;background:var(--band);border:1px solid var(--line);border-radius:10px;padding:9px 14px;min-height:44px;cursor:pointer;font:14px var(--ui)}
-.btn.main{background:var(--blood);color:#fff;border-color:var(--blood)}
-li{margin:.25em 0}
-#zamek{max-width:520px;margin:14vh auto;padding:24px;text-align:center}
-#zamek input{width:100%;font:16px var(--ui);padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin:12px 0}
-@media(min-width:1200px){
- nav.tabs{top:0;bottom:auto;left:auto;right:76px;background:none;border:0;z-index:25;padding:0;height:69px;align-items:center}
- nav.tabs button{flex-direction:row;min-height:40px;padding:6px 12px;color:#b9aa95;font-size:14px;max-width:none}
- nav.tabs button[aria-selected=true]{color:#fff;box-shadow:inset 0 -2px #d03a46}
- nav.tabs button svg{width:18px;height:18px}
- nav.tabs .badge{position:static}
- main{padding-bottom:60px}
- header.top .in{max-width:none}
+h1,h2,h3,h4,p{margin:0}h2{font:700 27px/1.1 var(--al)}h3{font:700 21px/1.2 var(--al)}
+.rc{font-family:var(--rc)}.soft{color:var(--soft)}.sm{font:400 15px/1.4 var(--rc);color:var(--soft)}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{background:#0c0e11 linear-gradient(100deg,#4a1016,#0c0e11 62%);color:#fff;position:sticky;top:0;z-index:20;padding:env(safe-area-inset-top) 0 0}
+header .in{max-width:1180px;margin:auto;display:flex;align-items:center;gap:12px;padding:9px 16px}
+.por{width:48px;height:48px;flex:none;border-radius:6px;border:2px solid #c8313a;background:#1c1012;overflow:hidden}
+header h1{font:700 22px/1.1 var(--al)}header p{font:400 14px/1.3 var(--rc);color:#cfc6c4}
+header .ib{width:44px;height:44px;display:grid;place-items:center;border-radius:8px;background:#ffffff14}
+header .ib.first{margin-left:auto}
+nav{position:fixed;z-index:30;left:0;right:0;bottom:0;background:#0c0e11;border-top:1px solid #343b44;display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:500 13px var(--rc);color:#a9b0b8;position:relative}
+nav button[aria-selected=true]{color:#fff;box-shadow:inset 0 3px #c8313a}
+nav .bd,.bd{background:#c8313a;color:#fff;font:700 12px/18px var(--rc);min-width:18px;border-radius:9px;text-align:center;padding:0 5px}
+nav .bd{position:absolute;top:6px;left:calc(50% + 8px)}
+main{max-width:1180px;margin:auto;padding:14px 16px calc(90px + env(safe-area-inset-bottom))}
+.g{display:grid;gap:14px;align-content:start}
+.p{background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:14px}
+.t{font:700 16px/1.2 var(--rc);color:var(--redt);margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.t small{font-weight:400;font-size:14px;color:var(--soft)}
+a.e{color:inherit;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:pointer}
+/* cesta */
+.cesta{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:12px;position:relative}
+.cesta:before{content:"";position:absolute;left:10%;right:10%;top:8px;border-top:3px dotted var(--line)}
+.cesta button,.cesta span.b{display:flex;flex-direction:column;align-items:center;gap:6px;font:500 13px/1.15 var(--rc);text-align:center;color:var(--soft);min-height:52px;position:relative;padding:0 2px}
+.cesta i{width:18px;height:18px;border-radius:50%;background:var(--pan);border:3px solid var(--soft)}
+.cesta .byl i{background:var(--soft)}.cesta .ted{color:var(--ink);font-weight:700}.cesta .ted i{background:var(--red);border-color:var(--gold)}
+/* úkoly */
+.uk{border-top:1px solid var(--line);padding:11px 0;display:grid;gap:3px}.uk:first-of-type{border-top:0;padding-top:0}.uk:last-child{padding-bottom:0}
+.uk b{font-size:18px;line-height:1.2}.uk .d{font:500 16px/1.35 var(--rc)}.uk .d:before{content:"Dál: ";color:var(--gold)}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.c{border:1px solid var(--line);border-radius:6px;background:var(--pan2);font:500 15px/1.2 var(--rc);padding:0 11px;min-height:44px;display:inline-flex;align-items:center;gap:7px}
+.c[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}.c small{opacity:.75;font-size:13px}
+.bt{border-radius:6px;background:var(--red);color:#fff;font:600 16px var(--rc);min-height:44px;padding:0 16px;display:inline-flex;align-items:center}
+/* list */
+.hp{display:grid;grid-template-columns:minmax(0,1.35fr) repeat(3,minmax(0,1fr));gap:8px}
+.bx{border:1px solid var(--line);border-radius:8px;background:var(--pan);text-align:center;padding:8px 4px;font:500 13px/1.2 var(--rc);color:var(--soft)}
+.bx b{display:block;font:700 27px/1.1 var(--rc);color:var(--ink)}.bx.z{border-color:var(--red)}
+.bar{height:6px;border-radius:3px;background:var(--pan2);margin:5px 8px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.ab{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.ab div{background:var(--pan);border:1px solid var(--line);border-radius:10px 10px 14px 14px;text-align:center;padding:7px 0 0;font:500 13px/1.1 var(--rc);color:var(--soft);margin-bottom:12px}
+.ab b{display:block;font:700 25px/1.15 var(--rc);color:var(--ink)}
+.ab span{display:block;width:34px;margin:2px auto -11px;background:var(--pan2);border:1px solid var(--line);border-radius:11px;font:600 14px/20px var(--rc);color:var(--ink)}
+.sk{columns:2;column-gap:20px;font:400 16px/1.2 var(--rc)}.sk div{display:flex;gap:8px;align-items:center;padding:5px 0;break-inside:avoid;border-bottom:1px solid var(--line)}
+.sk i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--soft);flex:none}.sk i.on{background:var(--red);border-color:var(--red)}.sk b{margin-left:auto}
+.tb{display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin-bottom:12px;gap:2px}
+.tb button{flex:1 0 auto;text-align:center;padding:0 7px;min-height:44px;font:600 16px var(--rc);color:var(--soft)}.tb button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -3px var(--red)}
+.r{display:flex;width:100%;gap:12px;align-items:center;border-top:1px solid var(--line);padding:9px 0;min-height:52px;font:400 15px/1.3 var(--rc)}
+.r:first-child{border-top:0}.r>span:not(.ic):not(.n):not(.tg){flex:1}.r b{display:block;font:700 18px/1.2 var(--al)}.r .n{flex:none;text-align:right;font:700 17px/1.2 var(--rc)}.r .n small{display:block;font:400 13px/1.2 var(--rc);color:var(--soft)}.r em{font-style:normal;color:var(--soft)}
+.ic{width:38px;height:38px;flex:none;border-radius:6px;background:var(--pan2);display:grid;place-items:center;color:var(--soft)}
+.lv{font:700 15px var(--rc);color:var(--gold);margin:16px 0 2px;display:flex;justify-content:space-between}.lv:first-child{margin-top:0}
+.sl{display:inline-flex;gap:4px}.sl i{width:14px;height:14px;border:2px solid var(--gold);border-radius:3px}
+.tg{display:inline-block;font:600 13px/1.5 var(--rc);border-radius:4px;padding:0 6px;background:var(--pan2);color:var(--soft);vertical-align:2px}.tg.me{background:var(--gold);color:var(--bg)}
+.pr p,.pr li{max-width:68ch}.pr p+p{margin-top:.6em}.pr ul{padding-left:18px;margin:.3em 0}.pr li{margin:.35em 0}
+.my{border:1px solid var(--gold);border-radius:8px;padding:10px 14px;margin:12px 0}
+details{border-top:1px solid var(--line)}summary{cursor:pointer;list-style:none;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;font:700 18px var(--al)}summary::-webkit-details-marker{display:none}
+summary:after{content:"";width:8px;height:8px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:4px;flex:none}details[open]>summary:after{transform:rotate(-135deg)}
+textarea,input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:11px 12px;font:400 16px/1.4 var(--rc)}
+/* karta */
+#sh{position:fixed;inset:0;z-index:50;display:none}#sh.on{display:block}#sh .dim{position:absolute;inset:0;background:#000a}
+#sh .pane{position:absolute;left:0;right:0;bottom:0;max-height:86%;overflow:auto;overscroll-behavior:contain;background:var(--sheet);border-radius:14px 14px 0 0;border-top:3px solid var(--red);padding:0 18px calc(24px + env(safe-area-inset-bottom))}
+#sh .bar2{position:sticky;top:0;background:var(--sheet);display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;z-index:1}
+#sh h2{margin:4px 0 6px}#sh .back{margin-top:18px}
+#sh.full .pane{top:0;max-height:none;border-radius:0;padding-top:env(safe-area-inset-top)}
+mark{background:#dcb46866;color:inherit}
+@media(min-width:960px){
+ nav{position:static;max-width:1180px;margin:auto;background:none;border:0;justify-content:flex-start;gap:6px;padding:0 16px}
+ nav button{flex:none;flex-direction:row;min-height:44px;padding:0 14px;font-size:16px;gap:8px}nav button svg{width:20px;height:20px}nav .bd{position:static}nav button[aria-selected=true]{box-shadow:inset 0 -3px #c8313a}
+ header .hn{display:contents}main{padding-top:20px;padding-bottom:50px}
+ .two{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.li{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+ #sh .pane{left:auto;top:0;width:460px;max-height:none;border-radius:0;border-top:0;border-left:3px solid var(--red)}#sh.full .pane{width:560px}
 }
-@media(max-width:380px){body{font-size:16px}.stats{grid-template-columns:repeat(3,1fr)}}
-</style>
-</head>
-<body>
-<div id="app"><div id="zamek"><p class="muted">Otevírám deník…</p></div></div>
+@media(max-width:420px){.ab{gap:5px}.ab b{font-size:22px}}
+@media(max-width:420px){.sk{column-gap:14px;font-size:15px}}
+.por{display:grid;place-items:center;font:700 24px var(--al);color:#e8dcc8}.por img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.9);transform-origin:50% 4%}
+.vy{margin-top:16px}.nw{white-space:nowrap}@media(max-width:420px){.tb button{padding:0 4px;font-size:15px}}
+@media(min-width:960px){nav button{color:var(--soft)}nav button[aria-selected=true]{color:var(--ink)}}
+.vy .r{font-size:17px}.dopis{border-radius:6px;padding:16px;background:#ecdcb9;color:#2a1d12;--soft:#6a5236;--redt:#8a1420;--ink:#2a1d12}
+#zamek{max-width:460px;margin:12vh auto 0;padding:20px;display:grid;gap:14px}#zamek h1{font:700 34px/1.1 var(--al)}#zamek label{font:600 15px var(--rc)}#zamek .bt{justify-self:start}
+@media(prefers-reduced-motion:no-preference){#sh.on .pane{animation:up .18s ease-out}@keyframes up{from{transform:translateY(24px);opacity:.5}}}
+</style></head><body><div id="app"><p style="padding:24px">Otevírám deník…</p></div>
+<!--DATA-->
 <script>
-"use strict";
+{"use strict";
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-const b64=s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
-function parseLink(str){const m=String(str||"").match(/#?([A-Za-z0-9_-]{8,})\.([A-Za-z0-9_-]{40,})/);return m?{id:m[1],key:m[2]}:null}
-async function decrypt(pkt,keyStr){const key=await crypto.subtle.importKey("raw",b64(keyStr),"AES-GCM",false,["decrypt"]);const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(pkt.iv)},key,b64(pkt.ct));return JSON.parse(new TextDecoder().decode(pt))}
-async function load(){
-  if(window.__DATA) return {data:window.__DATA};
-  let link=parseLink(location.hash);
-  if(link) LS.set("denik.link",link); else link=LS.get("denik.link",null);
-  if(!link) return null;
-  let pkt=null;
-  try{const r=await fetch("d/"+link.id+".json",{cache:"no-cache"});if(r.ok){pkt=await r.json();LS.set("denik.pkt."+link.id,pkt)}}catch(e){}
-  if(!pkt) pkt=LS.get("denik.pkt."+link.id,null);
-  if(!pkt) throw new Error("offline");
-  return {data:await decrypt(pkt,link.key)};
-}
-function lockScreen(msg){
-  $("#app").innerHTML=`<div id="zamek"><h1 style="font-size:40px;margin:0">Deník postavy</h1><p class="muted">${msg||"Tenhle deník se otevírá vlastním odkazem od vypravěče."}</p><input id="lnk" placeholder="Sem vlož svůj odkaz" autocomplete="off"><button class="btn main" id="ok">Otevřít deník</button></div>`;
-  $("#ok").onclick=()=>{const l=parseLink($("#lnk").value);if(!l){$("#lnk").value="";$("#lnk").placeholder="Tohle nevypadá jako odkaz na deník";return}LS.set("denik.link",l);location.hash=l.id+"."+l.key;location.reload()};
-}
-
-/* ---------- odkazy mezi hesly ---------- */
-let D,readSet,E={},linkRe=null,linkReI=null,aliasMap={};
-const ICO={"Lidé":"👤","Místa":"📍","Frakce":"⚑","Předměty":"🗡","Záhady":"❔","Svět":"📜"};
-const TYPY=["Lidé","Místa","Frakce","Předměty","Záhady","Svět"];
-function prepLinks(){
-  const cs=[],ci=[];
-  for(const e of D.rejstrik){E[e.id]=e;
-    for(let a of [e.nazev,...(e.aliasy||[])]){const ins=a.startsWith("~");if(ins)a=a.slice(1);if(a.length<3)continue;aliasMap[a.toLowerCase()]=e.id;(ins?ci:cs).push(a)}}
-  const mk=(arr,fl)=>arr.length?new RegExp("(?<![\\p{L}])("+[...new Set(arr)].sort((a,b)=>b.length-a.length).map(a=>a.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")\\p{L}*",fl):null;
-  linkRe=mk(cs,"gu");linkReI=mk(ci,"giu");
-}
-function idFor(m){const l=m.toLowerCase();let best=null;for(const a in aliasMap)if(l.startsWith(a)&&(!best||a.length>best.length))best=a;return best?aliasMap[best]:null}
-function autolink(root,selfId){
-  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest("a,h1,h2,h3,h4,button,summary,textarea,.nolink")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
-  const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
-  for(const n of nodes){
-    const t=n.nodeValue;const hits=[];
-    for(const re of [linkRe,linkReI]){if(!re)continue;re.lastIndex=0;let m;while((m=re.exec(t))){const id=idFor(m[0]);if(id&&id!==selfId)hits.push({i:m.index,s:m[0],id})}}
-    if(!hits.length)continue;hits.sort((a,b)=>a.i-b.i);
-    const f=document.createDocumentFragment();let p=0;
-    for(const h of hits){if(h.i<p)continue;f.append(t.slice(p,h.i));const a=document.createElement("a");a.className="e";a.dataset.e=h.id;a.textContent=h.s;a.href="#";f.append(a);p=h.i+h.s.length}
-    f.append(t.slice(p));n.replaceWith(f);
-  }
-}
-
-/* ---------- vykreslení ---------- */
-const TABS=[["domu","Domů",'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>'],["postava","Postava",'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'],["rejstrik","Rejstřík",'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>'],["kronika","Kronika",'<path d="M4 5c3-1 5-1 8 1 3-2 5-2 8-1v14c-3-1-5-1-8 1-3-2-5-2-8-1z"/><path d="M12 6v14"/>'],["vzkazy","Vzkazy",'<path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/>']];
-const fmtDate=(iso,t)=>{const d=new Date(iso);if(isNaN(d))return esc(iso||"");return d.toLocaleDateString("cs-CZ",{day:"numeric",month:"numeric",year:"numeric"})+(t?" v "+d.toLocaleTimeString("cs-CZ",{hour:"2-digit",minute:"2-digit"}):"")};
-function untilText(iso){const ms=new Date(iso)-Date.now();if(isNaN(ms)||ms<-6*3600e3)return"";if(ms<0)return"právě se hraje";const h=Math.floor(ms/3600e3),d=Math.floor(h/24);if(d>=2)return"za "+d+" dní";if(d===1)return"zítra";if(h>=1)return"za "+h+" h";return"za "+Math.max(1,Math.round(ms/6e4))+" min"}
-const unread=()=>(D.vzkazy||[]).filter(m=>!readSet.has(m.id)).length;
-
-function render(){
-  const P=D.postava;document.title=P.jmeno+" – deník";const nu=unread();
-  $("#app").innerHTML=`
-<header class="top"><div class="in"><div class="sigil">${P.obrazek?`<img src="${esc(P.obrazek)}" alt="" onerror="this.parentNode.textContent='${esc(P.jmeno[0])}'">`:esc(P.jmeno[0])}</div>
-<div><h1>${esc(P.jmeno)}</h1><p>${esc(P.podtitul)}</p></div>
-<button class="iconbtn" id="bTema" title="Světlý / tmavý vzhled" aria-label="Přepnout vzhled">◐</button></div></header>
-<nav class="tabs" role="tablist">${TABS.map(([k,l,ic])=>`<button role="tab" data-t="${k}" aria-selected="false"><svg viewBox="0 0 24 24">${ic}</svg>${l}${k==="vzkazy"&&nu?`<span class="badge">${nu}</span>`:""}</button>`).join("")}</nav>
-<main>
-<section id="s-domu">${secDomu()}</section>
-<section id="s-postava" hidden>${secPostava()}</section>
-<section id="s-rejstrik" hidden>${secRejstrik()}</section>
-<section id="s-kronika" hidden>${secKronika()}</section>
-<section id="s-vzkazy" hidden>${secVzkazy()}</section>
-</main>
-<div id="sheet"><div class="dim"></div><div class="pane" role="dialog" aria-modal="true"></div></div>`;
-  for(const id of ["s-domu","s-kronika","s-vzkazy"]) autolink($("#"+id));
-  $$("#s-postava .linkable").forEach(el=>autolink(el));
-  wire();tab(LS.get("denik.tab","domu"));
-}
-
-function secDomu(){
-  const n=D.dalsiSezeni,nu=unread(),last=(D.sezeni||[])[0];let h="";
-  if(nu)h+=`<button class="alert" data-go="vzkazy"><b>${nu===1?"Nový vzkaz":"Nové vzkazy ("+nu+")"}</b> od vypravěče, jen pro tebe.</button>`;
-  if(n&&untilText(n.kdy))h+=`<div class="card"><p class="label">Příští sezení</p><div class="big">${untilText(n.kdy)}</div><div class="muted small">${fmtDate(n.kdy,true)}${n.text?" · "+esc(n.text):""}</div></div>`;
-  if(last){
-    const nove=D.rejstrik.filter(e=>e.kdy==="sezení "+last.cislo);
-    h+=`<div class="card"><p class="label">Minule · sezení ${esc(last.cislo)}</p><h3 style="margin:.1em 0 .3em">${esc(last.nazev)}</h3>${last.kratce||""}<button class="btn" data-sess="${last.cislo}">Celý zápis</button></div>`;
-    if(nove.length)h+=`<div class="card"><p class="label">Koho a co jste poznali minule</p><div class="chips">${nove.map(e=>`<button class="chip" data-e="${e.id}">${ICO[e.typ]||""} ${esc(e.nazev)}</button>`).join("")}</div></div>`;
-  }
-  const U=(D.ukoly||[]).filter(u=>u.stav==="aktivní");
-  if(U.length)h+=`<div class="card"><p class="label">Rozdělané úkoly</p>${U.map(u=>`<div style="padding:6px 0;border-bottom:1px solid var(--line)"><b style="font:700 18px var(--serif)">${esc(u.nazev)}</b> ${u.osobni?'<span class="tag me">osobní</span>':""}<div class="small">${u.text||""}</div></div>`).join("")}</div>`;
-  const Z=(D.ukoly||[]).filter(u=>u.stav!=="aktivní");
-  if(Z.length)h+=`<details class="fold"><summary>Uzavřené úkoly<small>${Z.length}</small></summary><div class="in">${Z.map(u=>`<p><b>${esc(u.nazev)}</b> <span class="tag ${u.stav==="splněno"?"done":""}">${esc(u.stav)}</span></p>${u.text||""}`).join("")}</div></details>`;
-  h+=`<p class="muted small" style="text-align:center;margin-top:26px">Aktualizováno ${fmtDate(D.aktualizovano,true)} · funguje i bez internetu${window.__DATA?"":'<br><button class="btn" id="bSoubor" style="margin-top:10px">Stáhnout deník jako soubor</button>'}</p>`;
-  return h;
-}
-
-function secPostava(){
-  const P=D.postava,z=P.zivoty;let h="";
-  h+=`<div class="tiles"><div class="tile"><span>Životy</span><b>${z?z.akt+"/"+z.max:"–"}</b>${z?`<div class="hp"><i style="width:${Math.max(0,Math.min(100,100*z.akt/z.max))}%"></i></div>`:""}</div><div class="tile"><span>Obrana</span><b>${esc(P.oc??"–")}</b></div><div class="tile"><span>Úroveň</span><b>${esc(P.uroven??"–")}</b></div></div>`;
-  if(P.stav&&P.stav.length)h+=`<div class="chips">${P.stav.map(s=>`<span class="chip static">${esc(s[0])}: <b>${esc(s[1])}</b></span>`).join("")}</div>`;
-  h+=`<div class="card linkable"><p class="label">Kdo jsem</p>${P.kdoJsem||""}${D.osobniCil?`<p class="label" style="margin-top:12px">Osobní cíl</p>${D.osobniCil}`:""}${P.puvod?`<p class="muted small">${esc(P.puvod)}</p>`:""}</div>`;
-  if(P.vlastnosti){const V=P.vlastnosti;h+=`<div class="card"><div class="stats">${["SIL","OBR","ODL","INT","MDR","CHA"].map(k=>V[k]==null?"":`<div><small>${k}</small><b>${V[k]}</b><small>${(m=>m>=0?"+"+m:m)(Math.floor((V[k]-10)/2))}</small></div>`).join("")}</div>${P.dovednosti?`<p class="small" style="margin:.7em 0 0"><span class="muted">Zdatný v: </span>${esc(P.dovednosti.join(", "))}</p>`:""}</div>`}
-  const V=P.vybava||[];
-  h+=`<details class="fold" open><summary>Výbava<small>${V.length} věcí</small></summary><div class="in">${P.penize?`<p class="coins">${esc(P.penize)}</p>`:""}<ul class="items linkable">${V.map(i=>`<li><span>${esc(i.nazev)}${i.ks>1?" ×"+i.ks:""}</span><em>${esc(i.pozn||"")}</em></li>`).join("")}</ul></div></details>`;
-  if(P.schopnosti&&P.schopnosti.length)h+=`<details class="fold"><summary>Co umím<small>${P.schopnosti.length}</small></summary><div class="in"><div class="chips">${P.schopnosti.map(s=>`<span class="chip static">${esc(s.nazev)}</span>`).join("")}</div></div></details>`;
-  if(P.kouzla&&P.kouzla.length)h+=`<details class="fold"><summary>Kouzla<small>${P.kouzla.length}</small></summary><div class="in"><div class="chips">${P.kouzla.map(s=>`<span class="chip static">${esc(s)}</span>`).join("")}</div></div></details>`;
-  if(D.druzina)h+=`<details class="fold"><summary>Družina<small>${D.druzina.length}</small></summary><div class="in">${D.druzina.map(d=>`<p style="margin:.4em 0"><b>${esc(d.jmeno)}</b> <span class="muted small">${esc(d.kdo)}</span></p>`).join("")}</div></details>`;
-  h+=`<details class="fold"><summary>Moje poznámky<small>jen v tomhle zařízení</small></summary><div class="in"><textarea id="nt" placeholder="Jména, stopy, podezření, co nezapomenout…"></textarea><p class="muted small" id="ntS"></p><button class="btn" id="ntD">Stáhnout poznámky</button></div></details>`;
-  return h;
-}
-
-let filtr="Vše";
-function secRejstrik(){
-  const cnt=t=>D.rejstrik.filter(e=>e.typ===t).length;
-  return `<div class="searchbar"><input type="search" id="q" placeholder="Hledej jméno, místo, pojem…" aria-label="Hledat" autocomplete="off"></div>
-  <div class="chips" id="typy">${["Vše",...TYPY.filter(cnt)].map(t=>`<button class="chip" data-typ="${t}" aria-pressed="${t===filtr}">${t==="Vše"?"Vše":ICO[t]+" "+t}<i>${t==="Vše"?D.rejstrik.length:cnt(t)}</i></button>`).join("")}</div>
-  <div id="seznam"></div>`;
-}
-const collator=new Intl.Collator("cs");
-function hl(s,q){if(!q)return esc(s);const i=s.toLowerCase().indexOf(q);return i<0?esc(s):esc(s.slice(0,i))+"<mark>"+esc(s.slice(i,i+q.length))+"</mark>"+esc(s.slice(i+q.length))}
-const plain=h=>{const d=document.createElement("div");d.innerHTML=h;return d.textContent.replace(/\s+/g," ")};
-const row=(e,q)=>`<button class="row" data-e="${e.id}"><span class="ico">${ICO[e.typ]||"•"}</span><span><b>${hl(e.nazev,q)} ${e.jenJa?'<span class="tag me">jen ty</span>':""}</b><span class="k">${hl(e.kratce,q)}</span></span></button>`;
-function drawList(){
-  const q=($("#q")?.value||"").trim().toLowerCase();
-  let L=D.rejstrik.filter(e=>filtr==="Vše"||e.typ===filtr),out="";
-  if(q){
-    const score=e=>{const n=e.nazev.toLowerCase();if(n.startsWith(q)||n.includes(" "+q))return 0;if(n.includes(q)||(e.aliasy||[]).some(a=>{a=a.replace("~","").toLowerCase();return a.startsWith(q)||q.startsWith(a)}))return 1;if(e.kratce.toLowerCase().includes(q))return 2;if(plain(e.text).toLowerCase().includes(q))return 3;return 9};
-    L=L.map(e=>[score(e),e]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||collator.compare(a[1].nazev,b[1].nazev)).map(x=>x[1]);
-    out=L.map(e=>row(e,q)).join("");
-    const kr=[];for(const s of D.sezeni||[]){const t=plain((s.mojeCast||"")+(s.zapis||""));const i=t.toLowerCase().indexOf(q);if(i>=0)kr.push(`<button class="row" data-sess="${s.cislo}"><span class="ico">📖</span><span><b>Kronika · sezení ${esc(s.cislo)}</b><span class="k">…${hl(t.slice(Math.max(0,i-50),i+90),q)}…</span></span></button>`)}
-    if(kr.length)out+=`<div class="letter">V KRONICE</div>`+kr.join("");
-    if(!out)out=`<p class="muted">Nic nenalezeno.</p>`;
-  }else{
-    L.sort((a,b)=>collator.compare(a.nazev,b.nazev));let last="";
-    for(const e of L){const c=e.nazev[0].toUpperCase();const head=/[ČŘŠŽ]/.test(c)?c:c.normalize("NFD")[0];if(head!==last){out+=`<div class="letter">${head}</div>`;last=head}out+=row(e)}
-  }
-  $("#seznam").innerHTML=out;
-}
-
-function secKronika(){
-  const S=D.sezeni||[];if(!S.length)return`<p class="muted">Zatím žádný zápis.</p>`;
-  return S.map((s,i)=>`<details class="fold sess" id="sess-${s.cislo}" ${i===0?"open":""}><summary>${esc(s.cislo)}. ${esc(s.nazev)}<small>${esc((s.datum||"").replace("Hráno ","").replace(/\.$/,""))}</small></summary><div class="in">${s.uvod?`<p class="muted"><em>${esc(s.uvod)}</em></p>`:""}${s.mojeCast?`<div class="mine"><h4>Co se týkalo tebe</h4>${s.mojeCast}</div>`:""}${s.zapis||""}</div></details>`).join("");
-}
-function secVzkazy(){
-  const M=D.vzkazy||[];if(!M.length)return`<p class="muted">Zatím žádné vzkazy.</p>`;
-  return `<p class="muted small" style="margin-top:14px">Vzkazy od vypravěče jen pro tebe. Ostatní je nevidí.</p>`+M.map(m=>`<article class="msg ${m.typ==="dopis"?"letter":""} ${readSet.has(m.id)?"":"unread"}" data-id="${esc(m.id)}"><p class="label">${fmtDate(m.datum)} · ${m.typ==="dopis"?"dopis ve hře":"od vypravěče"} ${readSet.has(m.id)?"":'<span class="tag me">nové</span>'}</p><h3 style="margin:.1em 0 .3em">${esc(m.nazev)}</h3>${m.text}</article>`).join("");
-}
-
-/* ---------- heslo ---------- */
-const linksCache={};
-function linksIn(html){const d=document.createElement("div");d.innerHTML=html;autolink(d);return new Set($$("a.e",d).map(a=>a.dataset.e))}
-function openEntry(id,push=true){
-  const e=E[id];if(!e)return;
-  const back=[];
-  for(const s of D.sezeni||[]){const k="s"+s.cislo;linksCache[k]??=linksIn((s.mojeCast||"")+(s.zapis||""));if(linksCache[k].has(id))back.push(`<button class="chip" data-sess="${s.cislo}">📖 Sezení ${esc(s.cislo)}: ${esc(s.nazev)}</button>`)}
-  for(const o of D.rejstrik){if(o.id===id)continue;linksCache[o.id]??=linksIn(o.text);if(linksCache[o.id].has(id))back.push(`<button class="chip" data-e="${o.id}">${ICO[o.typ]||""} ${esc(o.nazev)}</button>`)}
-  const pane=$("#sheet .pane");
-  pane.innerHTML=`<div class="bar"><button id="zavrit">← Zpět</button><span class="tag">${ICO[e.typ]||""} ${esc(e.typ)}</span>${e.jenJa?'<span class="tag me">jen ty</span>':""}</div>
-  <h2>${esc(e.nazev)}</h2>${e.kdy||e.oddil?`<p class="muted small" style="margin:0">${e.kdy?"Poprvé: "+esc(e.kdy):""}${e.kdy&&e.oddil?" · ":""}${e.oddil?"Kniha o světě: "+esc(e.oddil):""}</p>`:""}
-  <div class="body">${e.text}</div>${back.length?`<div class="back"><h4>Zmíněno také v</h4><div class="chips">${back.join("")}</div></div>`:""}`;
-  autolink($(".body",pane),id);
-  $("#sheet").classList.add("on");pane.scrollTop=0;document.body.style.overflow="hidden";
-  if(push){if(history.state&&history.state.e)history.replaceState({e:id},"");else history.pushState({e:id},"")}
-  $("#zavrit").onclick=()=>history.back();
-}
-function closeEntry(){$("#sheet").classList.remove("on");document.body.style.overflow=""}
-addEventListener("popstate",ev=>{if(ev.state&&ev.state.e)openEntry(ev.state.e,false);else closeEntry()});
-
-function tab(k){
-  if(!TABS.some(t=>t[0]===k))k="domu";
-  $$("nav.tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===k));
-  $$("main section").forEach(s=>s.hidden=s.id!=="s-"+k);
-  LS.set("denik.tab",k);window.scrollTo({top:0});
-  if(k==="rejstrik"&&!$("#seznam").innerHTML)drawList();
-  if(k==="vzkazy")setTimeout(markRead,2500);
-}
-function markRead(){
-  if($("#s-vzkazy").hidden)return;
-  (D.vzkazy||[]).forEach(m=>readSet.add(m.id));LS.set("denik.read."+D.id,[...readSet]);
-  $$("nav.tabs .badge").forEach(b=>b.remove());$$(".msg.unread").forEach(e=>{e.classList.remove("unread");const t=$(".tag.me",e);t&&t.remove()});
-  const a=$("#s-domu .alert");a&&a.remove();
-}
-function goSess(n){const open=$("#sheet").classList.contains("on");if(open)history.back();setTimeout(()=>{tab("kronika");const d=$("#sess-"+n);if(d){d.open=true;d.scrollIntoView({block:"start"});window.scrollBy(0,-80)}},open?80:0)}
-
-function wire(){
-  $$("nav.tabs button").forEach(b=>b.onclick=()=>tab(b.dataset.t));
-  document.addEventListener("click",ev=>{
-    const a=ev.target.closest("[data-e]");if(a){ev.preventDefault();openEntry(a.dataset.e,true);return}
-    const s=ev.target.closest("[data-sess]");if(s){ev.preventDefault();goSess(s.dataset.sess);return}
-    const g=ev.target.closest("[data-go]");if(g){ev.preventDefault();tab(g.dataset.go);return}
-    if(ev.target.classList.contains("dim"))history.back();
-  });
-  addEventListener("keydown",ev=>{if(ev.key==="Escape"&&$("#sheet").classList.contains("on"))history.back()});
-  $("#bTema").onclick=()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;LS.set("denik.theme",t)};
-  $("#q").oninput=drawList;
-  $$("#typy .chip").forEach(c=>c.onclick=()=>{filtr=c.dataset.typ;$$("#typy .chip").forEach(x=>x.setAttribute("aria-pressed",x===c));drawList()});
-  const nt=$("#nt"),key="denik.notes."+D.id;nt.value=LS.get(key,"");let tm;
-  nt.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{LS.set(key,nt.value);$("#ntS").textContent="Uloženo "+new Date().toLocaleTimeString("cs-CZ",{hour:"2-digit",minute:"2-digit"})},400)};
-  $("#ntD").onclick=()=>dl(new Blob([nt.value],{type:"text/plain;charset=utf-8"}),"Poznamky-"+D.postava.jmeno.split(" ")[0]+".txt");
-  const bs=$("#bSoubor");if(bs)bs.onclick=saveFile;
-}
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LS={g(k,d){try{const v=localStorage.getItem("denik."+k);return v==null?d:JSON.parse(v)??d}catch{return d}},s(k,v){try{localStorage.setItem("denik."+k,JSON.stringify(v));return true}catch{return false}}};
+const no=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const sg=n=>n>=0?"+"+n:"−"+-n,coll=new Intl.Collator("cs");
+const svg=p=>`<svg class="i" viewBox="0 0 24 24">${p}</svg>`;
+const IC={"Lidé":'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',"Místa":'<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',"Frakce":'<path d="M6 21V4h12l-3 4 3 4H6"/>',"Předměty":'<path d="m5 19 3-3m-2-2 4 4M9 15 19 5V3h-2L7 13"/>',"Záhady":'<path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2"/><path d="M12 18v.1"/><circle cx="12" cy="12" r="9"/>',"Svět":'<path d="M4 5c3-1 5-1 8 1 3-2 5-2 8-1v14c-3-1-5-1-8 1-3-2-5-2-8-1z"/><path d="M12 6v14"/>'};
+const TABS=[["pribeh","Příběh",IC["Svět"]],["postava","Postava",IC["Lidé"]],["svet","Svět",IC["Místa"]],["pozn","Poznámky",'<path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5M8 9h8M8 13h4"/>']];
+let D,E,re=[],al,OFF=false,TAB="pribeh",PT="Akce",SEG="Co víme",FT="Vše";
+const setTab=t=>{TAB=t;LS.s("cast",t)};
+const readSet=()=>new Set(LS.g("read."+D.id,[])),nove=()=>(D.vzkazy||[]).filter(v=>!readSet().has(v.id));
+/* poznámky: nový seznam denik.poznamky.*, starý jeden text denik.notes.* se převezme a nikdy nemaže */
+let poznSel=false;const notes=()=>{const n=LS.g("poznamky."+D.id,null);if(n)return n;const st=LS.g("notes."+D.id,"");return typeof st==="string"&&st.trim()?[{t:st.trim(),d:null}]:[]};
+const ulozN=l=>{poznSel=!LS.s("poznamky."+D.id,l);return !poznSel};
+const datum=(iso,t)=>{const d=new Date(iso);return isNaN(d)?"":d.toLocaleDateString("cs-CZ",{day:"numeric",month:"numeric",year:"numeric"})+(t?" v "+d.toLocaleTimeString("cs-CZ",{hour:"2-digit",minute:"2-digit"}):"")};
+/* odkazy: jen první výskyt v odstavci */
+function prep(){E={};al={};const a=[],b=[];for(const e of D.rejstrik){E[e.id]=e;for(let x of [e.nazev,...(e.aliasy||[])]){const i=x[0]==="~";if(i)x=x.slice(1);if(x.length<3)continue;al[x.toLowerCase()]=e.id;(i?b:a).push(x)}}
+ const mk=(l,f)=>l.length?new RegExp("(?<!\\p{L})("+[...new Set(l)].sort((x,y)=>y.length-x.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")\\p{L}*",f):null;re=[mk(a,"gu"),mk(b,"giu")].filter(Boolean)}
+function idf(s){s=s.toLowerCase();let r;for(const k in al)if(s.startsWith(k)&&(!r||k.length>r.length))r=k;return al[r]}
+function link(html,self){const d=document.createElement("div");d.innerHTML=html;for(const bl of $$("p,li",d)){if($("p,li",bl))continue;const seen=new Set([self]);const w=document.createTreeWalker(bl,4);const N=[];while(w.nextNode())N.push(w.currentNode);
+ for(const n of N){const t=n.nodeValue,h=[];for(const r of re){r.lastIndex=0;let m;while(m=r.exec(t)){const id=idf(m[0]);if(id)h.push([m.index,m[0],id])}}h.sort((x,y)=>x[0]-y[0]);const f=document.createDocumentFragment();let p=0,any=0;for(const [i,s,id] of h){if(i<p||seen.has(id))continue;seen.add(id);any=1;f.append(t.slice(p,i));const a=document.createElement("a");a.className="e";a.href="#";a.dataset.e=id;a.textContent=s;f.append(a);p=i+s.length}if(any){f.append(t.slice(p));n.replaceWith(f)}}}return d.innerHTML}
+const plain=h=>{const d=document.createElement("div");d.innerHTML=h;return d.textContent.replace(/\s+/g," ").trim()};
+const met=e=>!!e.kdy;
+const erow=(e,q)=>`<button class="r" data-e="${e.id}"><span class="ic">${svg(IC[e.typ])}</span><span><b>${hi(e.nazev,q)}</b><em>${hi(e.kratce,q)}</em></span>${e.jenJa?'<span class="tg me">jen ty</span>':e.stav?`<span class="tg">${esc(e.stav)}</span>`:""}</button>`;
+function hi(s,q){if(!q)return esc(s);const i=no(s).indexOf(q);return i<0||no(s).length!==s.length?esc(s):esc(s.slice(0,i))+"<mark>"+esc(s.slice(i,i+q.length))+"</mark>"+esc(s.slice(i+q.length))}
+const last=()=>D.sezeni[0];
+/* Příběh */
+const vzkaz=(v,n)=>`<article class="${v.typ==="dopis"?"dopis":"p"}" ${n&&v.typ!=="dopis"?'style="border-color:var(--red)"':""}><p class="t">${v.typ==="dopis"?"Dopis jen pro tebe":"Vzkaz jen pro tebe"}${n?'<span class="bd">nový</span>':`<small>${datum(v.datum)}</small>`}</p><h3>${esc(v.nazev)}</h3><div class="pr" style="margin-top:4px">${link(v.text)}</div>${n?`<button class="bt" data-pre="${esc(v.id)}" style="margin-top:10px">Přečteno</button>`:""}</article>`;
+const chip=e=>`<button class="c" data-e="${e.id}">${esc(e.nazev)}</button>`;
+function vPribeh(){const s=last(),U=(D.ukoly||[]).filter(u=>u.stav==="aktivní"),Z=(D.ukoly||[]).filter(u=>u.stav!=="aktivní"),nv=s?D.rejstrik.filter(e=>e.kdy==="sezení "+s.cislo):[],N=nove(),St=(D.vzkazy||[]).filter(v=>!N.includes(v)),ds=D.dalsiSezeni;
+ return `<div class="g two"><div class="g">${N.map(v=>vzkaz(v,1)).join("")}
+ ${ds&&new Date(ds.kdy)>Date.now()-216e5?`<section class="p"><p class="t">Příští sezení</p><h3>${datum(ds.kdy,1)}</h3>${ds.text?`<p class="sm">${esc(ds.text)}</p>`:""}</section>`:""}
+ ${D.cesta?`<section class="p"><p class="sm">${esc(D.herniCas)}</p><h2>${esc(D.mistoVeta)}</h2><div class="cesta" style="grid-template-columns:repeat(${D.cesta.length},minmax(0,1fr))">${D.cesta.map(c=>`<button data-e="${c.id}" class="${c.stav}"><i></i>${esc(c.nazev.replace("Drakkenheim","Drakken\u00adheim"))}</button>`).join("")}</div></section>`:""}
+ ${U.length?`<section class="p"><p class="t">Co máte rozdělané</p>${U.map(u=>`<div class="uk"><b>${esc(u.nazev)}</b>${u.dalsi?`<span class="d">${esc(u.dalsi)}</span>`:`<div class="sm">${plain(u.text)}</div>`}${(u.hesla||[]).length?`<div class="ch" style="margin-top:5px">${u.hesla.map(i=>chip(E[i])).join("")}</div>`:""}</div>`).join("")}${Z.length?`<details><summary>Uzavřené <span class="tg">${Z.length}</span></summary>${Z.map(u=>`<div class="uk"><b>${esc(u.nazev)}</b><div class="sm">${plain(u.text)}</div></div>`).join("")}</details>`:""}</section>`:""}</div>
+ <div class="g">${s?`<section class="p"><p class="t">Minule <small>sezení ${esc(s.cislo)}</small></p><h3>${esc(s.nazev)}</h3><div class="pr" style="margin:6px 0 12px">${link(s.kratce||"")}</div><button class="bt" data-s="${esc(s.cislo)}">Přečíst celé</button></section>`:""}
+ ${nv.length?`<section class="p"><p class="t">Nové od minula <small>${nv.length}</small></p><div class="ch">${nv.slice(0,8).map(chip).join("")}${nv.length>8?'<button class="c" data-go="svet">Zobrazit všechny</button>':""}</div></section>`:""}
+ <section class="p"><p class="t">Kronika</p>${D.sezeni.map(x=>`<button class="r" data-s="${esc(x.cislo)}"><span class="ic rc"><b class="rc">${esc(x.cislo)}</b></span><span><b>${esc(x.nazev)}</b><em>${esc((x.datum||"").replace("Hráno ","Hráli jsme "))}</em></span></button>`).join("")}</section>
+ ${St.length?`<section class="p" style="padding-block:2px"><details style="border:0"><summary>Přečtené vzkazy <span class="tg">${St.length}</span></summary><div class="g" style="padding-bottom:12px">${St.map(v=>vzkaz(v)).join("")}</div></details></section>`:""}</div></div>
+ <p class="sm" style="margin-top:16px;text-align:center">Aktualizováno ${datum(D.aktualizovano,1)}${OFF?" · teď bez internetu, vidíš poslední stažený deník":""}</p>`}
+/* Postava */
+const S=()=>D.list||{},W=()=>innerWidth>959;
+function vPostava(){const P=D.postava,L=S(),V=P.vlastnosti,mo=k=>Math.floor((V[k]-10)/2),z=P.zivoty,hody=!!L.zachrana;
+ const tabs=[...((L.akce||[]).length?["Akce"]:[]),...(hody&&!W()?["Hody"]:[]),...((L.kouzla||P.kouzla||[]).length?["Kouzla"]:[]),"Výbava","Umím","O mně"];if(!tabs.includes(PT))PT=tabs[0];
+ return `<div class="g li"><div class="g"><div class="hp" ${L.rychlost==null?'style="grid-template-columns:1.35fr 1fr 1fr"':""}>${z?`<div class="bx z">Životy<b>${z.akt}/${z.max}</b><div class="bar"><i style="width:${Math.max(0,Math.min(100,100*z.akt/z.max))}%"></i></div></div>`:""}<div class="bx">Obrana<b>${esc(P.oc??"–")}</b></div>${L.rychlost==null?`<div class="bx">Úroveň<b>${esc(P.uroven??"–")}</b></div>`:`<div class="bx">Iniciativa<b>${esc(L.iniciativa)}</b></div><div class="bx">Rychlost<b>${esc(String(L.rychlost).replace(".",","))}<small class="nw" style="font-size:.6em"> m</small></b></div>`}</div>
+ ${V?`<div class="ab">${["SIL","OBR","ODL","INT","MDR","CHA"].map(k=>`<div>${k}<b>${sg(mo(k))}</b><span>${V[k]}</span></div>`).join("")}</div>`:""}
+ ${(P.stav||[]).length?`<div class="ch">${P.stav.map(s=>`<span class="tg" style="font-size:15px;padding:4px 10px">${esc(s[0])}: ${esc(s[1])}</span>`).join("")}</div>`:""}
+ ${hody&&W()?`<section class="p">${pHody()}</section>`:""}</div>
+ <section class="p" style="align-self:start"><div class="tb" role="tablist">${tabs.map(t=>`<button role="tab" aria-selected="${t===PT}" data-pt="${t}">${t}</button>`).join("")}</div>${({Akce:pAkce,Hody:pHody,Kouzla:pKouzla,"Výbava":pVyb,"Umím":pUm,"O mně":pJa})[PT]()}</section></div>${last()?`<p class="sm" style="margin-top:14px;text-align:center">Stav po sezení ${esc(last().cislo)}. Při hře platí Foundry.</p>`:""}`}
+const hod=(n,[v,t])=>`<div><i class="${t?"on":""}"></i>${esc(n)}${t>=2?' <span class="tg">2×</span>':""}<b>${esc(v)}</b></div>`;
+function pHody(){const L=S();return `<p class="t">Záchranné hody</p><div class="sk">${Object.entries(L.zachrana).map(x=>hod(...x)).join("")}</div><p class="t" style="margin-top:16px">Dovednosti</p><div class="sk">${Object.entries(L.dovednosti).sort((a,b)=>coll.compare(a[0],b[0])).map(x=>hod(...x)).join("")}</div><p class="sm" style="margin-top:10px">Plný puntík: v tomhle jsi zdatný, bonus už je započítaný.</p>`}
+const pozn=n=>(D.postava.vybava||[]).find(v=>v.nazev===n)?.pozn||"";
+function pAkce(){const g={};S().akce.forEach((a,i)=>(g[a.druh==="Útok"?"Útoky":a.druh==="Volně"?"Kdykoli ve svém tahu":a.druh]??=[]).push([a,i]));
+ return Object.entries(g).map(([k,l])=>`<p class="lv">${esc(k)}</p>${l.map(([a,i])=>`<button class="r" data-a="${i}"><span><b>${esc(a.nazev)}</b>${pozn(a.nazev)?`<em>${esc(pozn(a.nazev))}</em>`:""}</span><span class="n">${a.utok?`${esc(a.utok)} na zásah<small>${esc(a.zraneni)}</small>`:esc(a.zraneni)}</span></button>`).join("")}`).join("")}
+const krow=k=>`<button class="r" data-k="${esc(k.nazev)}"><span><b>${esc(k.nazev)}</b><em>${esc(k.text)}</em></span><span class="n"><small>${esc(k.akce)}<br>${esc(k.dosah)}</small></span></button>`;
+const kouzla=()=>S().kouzla||(D.postava.kouzla||[]).map(n=>({nazev:n,uroven:null,text:"",akce:"",dosah:""}));
+function pKouzla(){const M=S().magie,K=kouzla(),vim=K.some(k=>k.priprav),A=vim?K.filter(k=>k.priprav||k.uroven===0):K,B=vim?K.filter(k=>!A.includes(k)):[],g={};A.forEach(k=>(g[k.uroven??"?"]??=[]).push(k));
+ return (M?`<div class="hp" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:14px"><div class="bx">Kouzlíš přes<b>${esc(M.vlastnost)}</b></div><div class="bx">Útok kouzlem<b>${esc(M.utok)}</b></div><div class="bx">SO záchrany<b>${esc(M.so)}</b></div></div>`:"")+(M?.pozn?`<p class="sm" style="margin-bottom:12px">${esc(M.pozn)}</p>`:"")
+ +(M?`<div class="ch" style="margin-bottom:6px">${M.pozice.map(([u,n])=>`<span class="sm" style="display:inline-flex;gap:8px;align-items:center">${u}. úroveň <span class="sl" role="img" aria-label="počet pozic: ${n}">${"<i></i>".repeat(n)}</span></span>`).join("")}</div>`:"")
+ +Object.keys(g).sort().map(l=>`<p class="lv">${l==="0"?"Triky, kolikrát chceš":l==="?"?"Kouzla":l+". úroveň"}</p>${g[l].map(krow).join("")}`).join("")+(B.length?`<details style="margin-top:12px"><summary>Nepřipravená <span class="tg">${B.length}</span></summary>${B.map(krow).join("")}</details>`:"")}
+function pVyb(){const P=D.postava,V=P.vybava||[],zas=V.filter(v=>/^(Zásob|Voda|Měch)/.test(v.nazev)),na=V.filter(v=>!zas.includes(v)&&(v.skupina||v.pozn)),dul=V.filter(v=>v.skupina==="dulezite"),po=na.filter(v=>!dul.includes(v)),bat=V.filter(v=>!zas.includes(v)&&!na.includes(v));
+ const m=(P.penize||"").match(/^([^(]*)(?:\((.*)\))?/),mn=[...(m?.[1]||"").matchAll(/(\d+)\s*(zl|st|md)/g)];
+ const row=v=>{const e=D.rejstrik.find(e=>e.typ==="Předměty"&&(e.nazev===v.nazev||v.heslo===e.nazev)),t=e?"button":"div";return `<${t} class="r" ${e?`data-e="${e.id}"`:""} style="min-height:44px;padding:6px 0"><span>${esc(v.nazev)}</span>${v.pozn?`<span class="n"><small>${esc(v.pozn)}</small></span>`:""}${v.ks>1?`<span class="n">×${v.ks}</span>`:""}</${t}>`};
+ const sk=(n,l)=>l.length?`<p class="lv">${n}</p>${l.map(row).join("")}`:"";
+ return (mn.length?`<div class="hp" style="grid-template-columns:repeat(${mn.length},minmax(0,1fr))">${mn.map(([,n,k])=>`<div class="bx">${({zl:"Zlaté",st:"Stříbrné",md:"Měďáky"})[k]}<b>${n}</b></div>`).join("")}</div>`:"")+(m?.[2]?`<p class="sm" style="margin-top:6px">${esc(m[2])}</p>`:"")+`<div class="vy">${sk("Po ruce",po)}${sk("Důležité věci",dul)}${sk("Jídlo a voda",zas)}${sk("V batohu",bat)}</div>`}
+function pUm(){return (D.postava.schopnosti||[]).map((s,i)=>`<div class="r"><span><b>${esc(s.nazev)}</b>${s.text?`<em>${esc(s.text)}</em>`:""}</span></div>`).join("")||'<p class="sm">Zatím nic.</p>'}
+function pJa(){const P=D.postava;return `<div class="pr">${link(P.kdoJsem||"")}${D.osobniCil?`<p class="lv">Osobní cíl</p>${link(D.osobniCil)}`:""}</div><p class="sm" style="margin:8px 0 0">${esc(P.puvod||"")}</p><p class="lv">Co víš jen ty</p>${D.rejstrik.filter(e=>e.jenJa).map(e=>erow(e)).join("")||'<p class="sm">Zatím nic.</p>'}<p class="lv">Družina</p>${(D.druzina||[]).map(d=>`<div class="r"><span><b>${esc(d.jmeno)}</b><em>${esc(d.kdo)}</em></span></div>`).join("")}`}
+/* Svět: první je místo, kde družina právě je */
+const skup=F=>{const k=[...new Set(F.map(e=>e.kde||""))],n=x=>x===D.misto?"Tady, kde jste: "+x:x==="Cestou"?"Cestou sem":x||(D.misto?"Ostatní":"Co víme"),p=x=>x===D.misto?0:x===""?3:x==="Cestou"?2:1;return k.sort((a,b)=>p(a)-p(b)||coll.compare(a,b)).map(x=>[x,n(x)])};
+function vSvet(){let h=`<div class="tb" role="tablist">${["Co víme","Kniha o světě"].map(s=>`<button role="tab" data-seg="${s}" aria-selected="${s===SEG}">${s}</button>`).join("")}</div>`;
+ if(SEG==="Co víme"){const L=D.rejstrik.filter(met),T=["Vše",...["Lidé","Místa","Frakce","Předměty","Záhady","Svět"].filter(t=>L.some(e=>e.typ===t))];if(!T.includes(FT))FT="Vše";const F=L.filter(e=>FT==="Vše"||e.typ===FT);
+  h+=`<div class="ch" style="margin-bottom:14px">${T.map(t=>`<button class="c" data-ft="${t}" aria-pressed="${t===FT}">${t==="Svět"?"Pojmy":t}<small>${t==="Vše"?L.length:L.filter(e=>e.typ===t).length}</small></button>`).join("")}</div><div class="g two">`+skup(F).map(([k,n])=>{const x=F.filter(e=>(e.kde||"")===k).sort((a,b)=>(a.typ!==b.typ?(a.typ<b.typ?-1:1):coll.compare(a.nazev,b.nazev)));return x.length?`<section class="p"><p class="t">${n}<small>${x.length}</small></p>${x.map(e=>erow(e)).join("")}</section>`:""}).join("")+"</div>"}
+ else{const L=D.rejstrik.filter(e=>!met(e)),g={};L.forEach(e=>{const k=e.oddil||(L.some(x=>x.oddil===e.nazev)?e.nazev:"Ostatní");(g[k]??=[]).push(e)});
+  h+=`<p class="sm" style="margin-bottom:12px">Co o Říši ví každý. Číst nemusíš, slouží k dohledání.</p><section class="p" style="padding-block:2px">${Object.entries(g).map(([k,l],i)=>`<details ${i?"":'style="border:0"'}><summary>${esc(k)}</summary>${l.map(e=>erow(e)).join("")}</details>`).join("")}</section>`}return h}
+/* Poznámky */
+let zpet=null;
+function vPozn(){const N=notes();return `<div class="g two"><section class="p"><p class="t">Nová poznámka</p><textarea id="nt" rows="4" placeholder="Jméno, stopa, podezření…">${esc(LS.g("rozepsano."+D.id,""))}</textarea><button class="bt" id="ns" style="margin-top:10px">Uložit</button>${poznSel?'<p class="sm" style="color:var(--redt);margin-top:8px">Poznámka se neuložila. Prohlížeč nemá místo nebo ukládání zakazuje.</p>':""}</section><div class="g"><section class="p"><p class="t">Moje poznámky <small>jen v tomhle zařízení</small></p>${zpet?'<div class="ch" style="align-items:center;margin-bottom:10px"><span class="sm">Poznámka smazaná.</span><button class="c" id="nz">Vrátit</button></div>':""}${N.length?N.map((n,i)=>`<div class="uk"><div style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(n.t)}</div>${n.d?`<span class="sm">${datum(n.d)}</span>`:""}<div class="ch" style="align-items:center">${n.e&&E[n.e]?chip(E[n.e]):""}<button class="c" data-nd="${i}">Smazat</button></div></div>`).join(""):'<p class="sm">Zatím nic. Poznámku si napíšeš tady nebo přímo u člověka či místa ve Světě.</p>'}</section>
+ <section class="p"><p class="t">Záloha</p><p class="sm" style="margin-bottom:10px">Poznámky vidíš jen ty a jen tady. Před výměnou telefonu si je ulož.</p><div class="ch">${N.length?'<button class="c" id="nc">Zkopírovat poznámky</button><button class="c" id="nx">Stáhnout poznámky</button>':""}${window.__DATA?"":'<button class="c" id="bs">Stáhnout celý deník jako soubor</button>'}</div></section></div></div>`}
+const vsePozn=()=>notes().map(n=>(n.e&&E[n.e]?E[n.e].nazev+": ":"")+n.t).join("\n\n");
+/* karty */
+function open_(h,full){const s=$("#sh");if(s.className!=="on"&&!s.classList.contains("on"))fok=document.activeElement;$(".pane",s).innerHTML=`<div class="bar2"><span id="b2"></span><button class="c" id="zav">Zavřít</button></div>${h}`;s.className="on"+(full?" full":"");$(".pane",s).scrollTop=0;document.body.style.overflow="hidden";if(!history.state?.k)history.pushState({k:1},"");$("#zav").focus({preventScroll:true})}
+let fok=null;function close_(){if(!$("#sh"))return;$("#sh").className="";document.body.style.overflow="";fok?.isConnected&&fok.focus({preventScroll:true})}
+const zp=()=>history.state?.k?history.back():close_();
+addEventListener("popstate",close_);
+let LC={};const lin=(k,h)=>LC[D.id+k]??=new Set([...link(h).matchAll(/data-e="([^"]+)"/g)].map(m=>m[1]));
+function entry(id){const e=E[id];if(!e)return;const bk=[];for(const s of D.sezeni)if(lin("s"+s.cislo,(s.mojeCast||"")+(s.zapis||"")).has(id))bk.push(`<button class="c" data-s="${s.cislo}">Sezení ${s.cislo}: ${esc(s.nazev)}</button>`);for(const o of D.rejstrik)if(o.id!==id&&lin(o.id,o.text).has(id))bk.push(`<button class="c" data-e="${o.id}">${esc(o.nazev)}</button>`);
+ const mn=notes().filter(n=>n.e===id);
+ open_(`<h2>${esc(e.nazev)}</h2><p class="sm">${[e.typ==="Svět"?(met(e)?"Pojem":"Kniha o světě"):e.typ,e.kde&&e.kde!=="Cestou"?e.kde:"",e.stav,e.kdy?"poprvé "+e.kdy:""].filter(Boolean).map(esc).join(" · ")} ${e.jenJa?'<span class="tg me">jen ty</span>':""}</p><div class="pr" style="margin:12px 0">${link(e.text,id)}</div>${mn.map(n=>`<div class="my">${esc(n.t)}</div>`).join("")}<div style="display:flex;gap:8px"><input id="en" aria-label="Moje poznámka" placeholder="Moje poznámka…"><button class="bt" data-en="${id}">Uložit</button></div>${bk.length?`<div class="back"><p class="t">Souvisí</p><div class="ch">${bk.slice(0,8).join("")}</div>${bk.length>8?`<details style="margin-top:10px"><summary>Další <span class="tg">${bk.length-8}</span></summary><div class="ch">${bk.slice(8).join("")}</div></details>`:""}</div>`:""}`)}
+function sess(n){const s=D.sezeni.find(x=>x.cislo==n);const parts=(s.zapis||"").split(/(?=<h3>)/);const uv0=parts[0].startsWith("<h3>")?"":parts.shift(),uv=/^\s*<p><em>[^<]*<\/em><\/p>\s*$/.test(uv0)?"":uv0;open_(`<p class="sm">Sezení ${esc(s.cislo)} · ${esc(s.datum||"")}</p><h2>${esc(s.nazev)}</h2><div class="pr">${link(s.kratce||"")}</div>${uv.trim()?`<div class="pr">${link(uv)}</div>`:""}${s.mojeCast?`<div class="my pr"><p class="t" style="color:var(--gold)">Tvoje chvíle</p>${link(s.mojeCast)}</div>`:""}<p class="t" style="margin-top:18px">Podrobně po scénách</p>${parts.map(p=>{const t=p.match(/<h3>(.*?)<\/h3>/)[1];return `<details><summary>${t}</summary><div class="pr" style="padding-bottom:12px">${link(p.replace(/<h3>.*?<\/h3>/,""))}</div></details>`}).join("")}`,1)}
+function hledej(){open_(`<h2>Hledat</h2><input id="q" type="search" autocomplete="off" placeholder="Jméno, místo, kouzlo, věc…" aria-label="Hledat"><div id="vy" style="margin-top:12px"></div>`,1);const q=$("#q");q.focus();q.oninput=()=>{const s=no(q.value.trim());if(s.length<2){$("#vy").innerHTML='<p class="sm">Háčky a čárky psát nemusíš.</p>';return}
+ const sc=e=>{const n=no(e.nazev);return n.startsWith(s)||n.includes(" "+s)?0:n.includes(s)||(e.aliasy||[]).some(a=>s.startsWith(no(a.replace("~",""))))?1:no(e.kratce).includes(s)?2:no(plain(e.text)).includes(s)?3:9};
+ const L=D.rejstrik.map(e=>[sc(e)+(met(e)?0:.5),e]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]).slice(0,12);let h="";if(L.length)h+=`<p class="lv">Svět</p>`+L.map(x=>erow(x[1],s)).join("");
+ const P=[...(D.postava.schopnosti||[]).filter(x=>no(x.nazev).includes(s)).map(x=>["u",x.nazev,"Schopnost"]),...kouzla().filter(x=>no(x.nazev).includes(s)).map(x=>["k",x.nazev,"Kouzlo"]),...(D.postava.vybava||[]).filter(x=>no(x.nazev).includes(s)).map(x=>["v",x.nazev,"Výbava"])];if(P.length)h+=`<p class="lv">Moje postava</p>`+P.map(([t,n,k])=>`<button class="r" data-${t}="${esc(n)}"><span><b>${hi(n,s)}</b><em>${k}</em></span></button>`).join("");
+ const PZ=notes().filter(n=>no(n.t).includes(s));if(PZ.length)h+=`<p class="lv">Moje poznámky</p>`+PZ.map(n=>`<button class="r" data-go="pozn"><span><em>${hi(n.t.slice(0,140),s)}</em></span></button>`).join("");
+ const K=D.sezeni.map(x=>{const t=plain((x.mojeCast||"")+(x.zapis||"").replace(/<\//g," </")),i=no(t).indexOf(s);return i<0?"":`<button class="r" data-s="${x.cislo}"><span><b>Sezení ${x.cislo}: ${esc(x.nazev)}</b><em>…${hi(t.slice(Math.max(0,i-40),i+90),s)}…</em></span></button>`}).join("");if(K)h+=`<p class="lv">Kronika</p>`+K;$("#vy").innerHTML=h||'<p class="sm">Nic jsme nenašli. Zkus kratší slovo.</p>'};q.oninput()}
+function rules(n,sub,t){open_(`<h2>${esc(n)}</h2><p class="sm">${esc(sub)}</p><div class="pr" style="margin:12px 0"><p>${esc(t||"Vysvětlení se teprve doplní. Zatím ho najdeš ve Foundry.")}</p></div>`)}
+const V={pribeh:vPribeh,postava:vPostava,svet:vSvet,pozn:vPozn};
+function draw(top){$("#nav").innerHTML=TABS.map(([k,n,i])=>`<button role="tab" data-t="${k}" aria-selected="${k===TAB}">${svg(i)}${n}${k==="pribeh"&&nove().length?`<span class="bd">${nove().length}</span>`:""}</button>`).join("");$("#m").innerHTML=V[TAB]();if(top)scrollTo(0,0)}
+const addN=(t,e)=>{if(!t.trim())return false;zpet=null;return ulozN([{t:t.trim(),e,d:new Date().toISOString()},...notes()])};
 function dl(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
-async function saveFile(){
-  let src=null;try{if(!window.__DATA)src=await (await fetch("index.html")).text()}catch{}
-  if(!src)return;
-  const inj="<script>window.__DATA="+JSON.stringify(D).replace(/</g,"\\u003c")+"<\/script>";
-  src=src.replace('<script>\n"use strict";',inj+'\n<script>\n"use strict";');
-  dl(new Blob([src],{type:"text/html;charset=utf-8"}),"Denik-"+D.postava.jmeno.split(" ")[0]+".html");
+async function soubor(){let src=await(await fetch("index.html")).text();
+ const uri=async u=>{const b=await(await fetch(u)).blob();return await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)})};
+ for(const u of [...new Set([...src.matchAll(/url\((fonty\/[^)]+)\)/g)].map(m=>m[1]))]){const d=await uri(u);src=src.split("url("+u+")").join("url("+d+")")}
+ const d=structuredClone(D);if(d.postava.obrazek)try{d.postava.obrazek=await uri(d.postava.obrazek)}catch{}
+ src=src.replace("<!--DATA-->",()=>"<script>window.__DATA="+JSON.stringify(d).replace(/</g,"\\u003c")+"<\/script>");
+ dl(new Blob([src],{type:"text/html;charset=utf-8"}),"Denik-"+D.postava.jmeno.split(" ")[0]+".html")}
+document.addEventListener("click",ev=>{const c=ev.target.closest("button,a.e,.dim");if(!c)return;const d=c.dataset;if(c.matches("a"))ev.preventDefault();
+ if(c.className==="dim"||c.id==="zav")return zp();if(d.t){zpet=null;setTab(d.t);return draw(1)}if(d.go){if(history.state?.k)history.back();else close_();if(d.go==="svet"){SEG="Co víme";FT="Vše"}setTab(d.go);return draw(1)}if(d.pt){PT=d.pt;return draw()}if(d.seg){SEG=d.seg;return draw()}if(d.ft){FT=d.ft;return draw()}
+ if(d.en){const f=$("#en");if(!f.value.trim())return;if(addN(f.value,d.en)){entry(d.en);if(TAB==="pozn")draw()}else f.insertAdjacentHTML("afterend",'<span class="sm">Neuložilo se.</span>');return}if(d.nd){const N=notes();zpet=[+d.nd,...N.splice(+d.nd,1)];ulozN(N);return draw()}
+ if(d.e)return entry(d.e);if(d.s)return sess(d.s);if(d.a){const a=S().akce[d.a];return rules(a.nazev,[a.druh,a.utok&&a.utok+" na zásah",a.zraneni,pozn(a.nazev)].filter(Boolean).join(" · "),a.text)}
+ if(d.k){const v=kouzla().find(k=>k.nazev===d.k);return rules(d.k,[v.uroven===0?"Trik":v.uroven?v.uroven+". úroveň":"Kouzlo",v.akce,v.dosah,v.soustredeni?"soustředění":""].filter(Boolean).join(" · "),v.text)}if(d.u)return rules(d.u,"Schopnost",D.postava.schopnosti.find(s=>s.nazev===d.u)?.text);if(d.v){zp();PT="Výbava";setTab("postava");return draw(1)}
+ if(c.id==="hl")return hledej();if(c.id==="tm"){const r=document.documentElement;r.dataset.theme=r.dataset.theme==="light"?"dark":"light";return LS.s("theme",r.dataset.theme)}if(d.pre){LS.s("read."+D.id,[...readSet(),d.pre]);return draw()}if(c.id==="ns"){const t=$("#nt").value;if(!t.trim())return;if(addN(t))LS.s("rozepsano."+D.id,"");else LS.s("rozepsano."+D.id,t);return draw()}
+ if(c.id==="nz"){const N=notes();N.splice(zpet[0],0,zpet[1]);zpet=null;ulozN(N);return draw()}if(c.id==="nx")return dl(new Blob([vsePozn()],{type:"text/plain;charset=utf-8"}),"Poznamky-"+D.postava.jmeno.split(" ")[0]+".txt");if(c.id==="bs"){c.textContent="Připravuji…";return soubor().then(()=>c.textContent="Staženo",()=>c.textContent="Nešlo stáhnout, zkus to s internetem")}
+ if(c.id==="nc")(navigator.clipboard?navigator.clipboard.writeText(vsePozn()):Promise.reject()).then(()=>c.textContent="Zkopírováno",()=>c.textContent="Nešlo zkopírovat, stáhni je")});
+document.addEventListener("input",e=>{if(e.target.id==="nt")LS.s("rozepsano."+D.id,e.target.value)});
+let ww=W();addEventListener("resize",()=>{if(D&&ww!==W()){ww=W();draw()}});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#sh").classList.contains("on"))zp()});
+
+/* ---------- odkaz, stažení a odemčení ---------- */
+const b64=s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+function parseLink(t){const m=String(t||"").match(/#?([A-Za-z0-9_-]{8,})\.([A-Za-z0-9_-]{40,})/);return m?{id:m[1],key:m[2]}:null}
+async function decrypt(p,k){const key=await crypto.subtle.importKey("raw",b64(k),"AES-GCM",false,["decrypt"]);return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(p.iv)},key,b64(p.ct))))}
+async function load(){
+ if(window.__DATA)return window.__DATA;
+ let l=parseLink(location.hash);if(l)LS.s("link",l);else l=LS.g("link",null);if(!l)return null;
+ // odkaz s klíčem musí zůstat v adrese, aby si ho vzala i ikona na ploše
+ if(!parseLink(location.hash))history.replaceState(history.state,"","#"+l.id+"."+l.key);
+ const old=LS.g("pkt."+l.id,null);let p=null;
+ try{const r=await fetch("d/"+l.id+".json",{cache:"no-cache"});if(r.ok){p=await r.json();OFF=r.headers.get("x-denik")==="ulozeno"}}catch{}
+ if(p)try{const d=await decrypt(p,l.key);if(!OFF)LS.s("pkt."+l.id,p);return d}catch(e){if(!old)throw e}
+ if(!old)throw new Error("offline");OFF=true;return decrypt(old,l.key)}
+function zamek(msg){$("#app").innerHTML=`<div id="zamek"><h1>Deník postavy</h1><p>${msg||"Deník se otevírá tvým vlastním odkazem od vypravěče."}</p><label for="lnk">Tvůj odkaz</label><input id="lnk" autocomplete="off" placeholder="https://…"><p id="lerr" class="sm" role="alert"></p><button class="bt" id="lok">Otevřít deník</button></div>`;
+ $("#lok").onclick=()=>{const l=parseLink($("#lnk").value);if(!l){$("#lerr").textContent="Tohle není celý odkaz na deník. Zkopíruj ho znovu od začátku do konce.";return}LS.s("link",l);location.hash=l.id+"."+l.key;location.reload()}}
+function start(d){D=d;D.rejstrik??=[];D.sezeni??=[];for(const e of D.rejstrik){e.typ??="Svět"}prep();const P=D.postava;document.title=P.jmeno+" – deník";
+ $("#app").innerHTML=`<header><div class="in"><div class="por"></div><div><h1>${esc(P.jmeno)}</h1><p>${esc((P.podtitul||"").split(" · ")[0])}${P.uroven?' <span class="nw">· '+esc(P.uroven)+". úroveň</span>":""}</p></div><button class="ib first" id="hl" aria-label="Hledat v celém deníku">${svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>')}</button><button class="ib" id="tm" aria-label="Světlý nebo tmavý vzhled">${svg('<circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16" fill="currentColor"/>')}</button></div></header><nav id="nav" role="tablist"></nav><main id="m"></main><div id="sh"><div class="dim"></div><div class="pane" role="dialog" aria-modal="true"></div></div>`;
+ const por=$(".por");por.textContent=P.jmeno[0];if(P.obrazek){const i=new Image();i.alt="";i.onload=()=>por.replaceChildren(i);i.src=P.obrazek}
+ const t=LS.g("cast","pribeh");TAB=TABS.some(x=>x[0]===t)?t:"pribeh";draw(1)}
+addEventListener("hashchange",()=>{const l=parseLink(location.hash),a=LS.g("link",null);if(l&&(!a||a.id!==l.id||a.key!==l.key))location.reload()});
+(async()=>{document.documentElement.dataset.theme=LS.g("theme","dark");
+ if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{});
+ navigator.storage?.persist?.().catch(()=>{});
+ let d;try{d=await load()}catch(e){return zamek(e.message==="offline"?"Deník se v tomhle zařízení ještě nestáhl. Otevři ho jednou s internetem, pak už půjde i bez něj.":"Odkaz nesedí. Vlož ho prosím znovu celý.")}
+ d?start(d):zamek()})();
 }
-addEventListener("hashchange",()=>{if(parseLink(location.hash))location.reload()});
-(async()=>{
-  document.documentElement.dataset.theme=LS.get("denik.theme","dark");
-  if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
-  let r;
-  try{r=await load()}catch(e){lockScreen(e.message==="offline"?"Deník se ještě nestáhl. Otevři ho jednou s internetem, pak už půjde i bez něj.":"Odkaz nesedí. Zkus ho vložit znovu celý.");return}
-  if(!r){lockScreen();return}
-  D=r.data;D.rejstrik=D.rejstrik||[];readSet=new Set(LS.get("denik.read."+D.id,[]));
-  prepLinks();render();
-})();
-</script>
-</body>
-</html>
+</script></body></html>
